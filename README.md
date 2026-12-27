@@ -9,6 +9,70 @@
 ![Лицензия](https://img.shields.io/badge/license-GPL--3.0-blue)
 
 <details>
+<summary><strong>Скриншоты</strong></summary>
+
+<blockquote>
+
+<details>
+<summary>Загрузочный экран</summary>
+
+![Загрузочный экран — вариант 1](https://github.com/user-attachments/assets/3c8d9d21-ccf8-40c5-becb-64f25a3e4b39)
+
+![Загрузочный экран — вариант 2](https://github.com/user-attachments/assets/08e22baf-fbc8-4367-8c1b-da7a9aaf24b4)
+
+![Загрузочный экран — вариант 3](https://github.com/user-attachments/assets/c83d43cf-8908-46d9-b16e-befd1d6fb1dd)
+
+![Загрузочный экран — вариант 4](https://github.com/user-attachments/assets/2a9ebac0-6a9e-4f41-bc99-432ba7798bd5)
+
+![Загрузочный экран — вариант 5](https://github.com/user-attachments/assets/9be2d50a-47ca-40af-aeed-f402b4d2f644)
+
+</details>
+
+<details>
+<summary>Главная и недельный обзор</summary>
+
+![Главная — статистика за выбранный период](https://github.com/user-attachments/assets/9b9044c0-ccf3-4ebf-89f7-f3b4dc793fe6)
+
+![Главная — дополнительный экран статистики](https://github.com/user-attachments/assets/87398e84-58cb-435e-a553-75f4da24ab9b)
+
+</details>
+
+<details>
+<summary>Сессии</summary>
+
+![Журнал сессий](https://github.com/user-attachments/assets/f3bd4e9c-d85b-4ef8-80a1-c49dd57bc061)
+
+</details>
+
+<details>
+<summary>Группы</summary>
+
+![Управление группами и ресурсами](https://github.com/user-attachments/assets/09136d5c-4105-42fa-9a90-22ec6686c398)
+
+</details>
+
+<details>
+<summary>Настройки</summary>
+
+![Настройки приложения](https://github.com/user-attachments/assets/21d6fdab-ad37-4d03-b97d-a204bd14586d)
+
+![Дополнительные параметры](https://github.com/user-attachments/assets/79a15147-ad39-47fd-bde5-3072d9bd282f)
+
+</details>
+
+<details>
+<summary>О приложении</summary>
+
+![Информация о версии, проекте и лицензии](https://github.com/user-attachments/assets/29a6ea2f-cdae-4fc2-82d3-c25b0ea36e5d)
+
+</details>
+
+</blockquote>
+
+</details>
+
+
+<details>
 <summary><strong>Возможности</strong></summary>
 
 ## Возможности
@@ -109,69 +173,6 @@
 ### О приложении
 
 Здесь указаны версия, лицензия, ссылки на исходный код, канал и контакты автора, а также возможность поддержать разработку.
-
-</details>
-
-<details>
-<summary><strong>Скриншоты</strong></summary>
-
-<blockquote>
-
-<details>
-<summary>Загрузочный экран</summary>
-
-![Загрузочный экран — вариант 1](https://github.com/user-attachments/assets/3c8d9d21-ccf8-40c5-becb-64f25a3e4b39)
-
-![Загрузочный экран — вариант 2](https://github.com/user-attachments/assets/08e22baf-fbc8-4367-8c1b-da7a9aaf24b4)
-
-![Загрузочный экран — вариант 3](https://github.com/user-attachments/assets/c83d43cf-8908-46d9-b16e-befd1d6fb1dd)
-
-![Загрузочный экран — вариант 4](https://github.com/user-attachments/assets/2a9ebac0-6a9e-4f41-bc99-432ba7798bd5)
-
-![Загрузочный экран — вариант 5](https://github.com/user-attachments/assets/9be2d50a-47ca-40af-aeed-f402b4d2f644)
-
-</details>
-
-<details>
-<summary>Главная и недельный обзор</summary>
-
-![Главная — статистика за выбранный период](https://github.com/user-attachments/assets/9b9044c0-ccf3-4ebf-89f7-f3b4dc793fe6)
-
-![Главная — дополнительный экран статистики](https://github.com/user-attachments/assets/87398e84-58cb-435e-a553-75f4da24ab9b)
-
-</details>
-
-<details>
-<summary>Сессии</summary>
-
-![Журнал сессий](https://github.com/user-attachments/assets/f3bd4e9c-d85b-4ef8-80a1-c49dd57bc061)
-
-</details>
-
-<details>
-<summary>Группы</summary>
-
-![Управление группами и ресурсами](https://github.com/user-attachments/assets/09136d5c-4105-42fa-9a90-22ec6686c398)
-
-</details>
-
-<details>
-<summary>Настройки</summary>
-
-![Настройки приложения](https://github.com/user-attachments/assets/21d6fdab-ad37-4d03-b97d-a204bd14586d)
-
-![Дополнительные параметры](https://github.com/user-attachments/assets/79a15147-ad39-47fd-bde5-3072d9bd282f)
-
-</details>
-
-<details>
-<summary>О приложении</summary>
-
-![Информация о версии, проекте и лицензии](https://github.com/user-attachments/assets/29a6ea2f-cdae-4fc2-82d3-c25b0ea36e5d)
-
-</details>
-
-</blockquote>
 
 </details>
 
