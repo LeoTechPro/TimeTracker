@@ -104,18 +104,29 @@
 - Делаете выводы (например: «Надо бы больше над проектами работать, а не играть сутками»).
 
 ## 📸 Скриншоты
-<img width="1532" height="1231" alt="{252E1053-4019-4664-8A81-3248EBBE3A73}" src="https://github.com/user-attachments/assets/64bd31d0-3417-40e9-8985-1b8fe7daa71d" />
-<img width="1480" height="1216" alt="{97926D8E-CF81-4A3C-A235-FB7D55F3E749}" src="https://github.com/user-attachments/assets/0f5c5067-7edd-47bf-8d9e-45692d7a88ad" />
-<img width="1482" height="1212" alt="{9D7C81A1-2CDF-44AC-AE9E-8B65ACFB8CE0}" src="https://github.com/user-attachments/assets/a6bd4b25-879a-42f3-8130-61f7f834f877" />
-<img width="1477" height="1213" alt="{98F4B58B-664E-48AA-A5E8-EB91BFEA38ED}" src="https://github.com/user-attachments/assets/db589774-ae8e-4ec5-bf2e-a1b132085523" />
-<img width="1505" height="1078" alt="{FE69D3F0-9055-4C0E-B0CF-537E619770AB}" src="https://github.com/user-attachments/assets/ae619475-acbd-4407-9801-272df0f6afa9" />
-<img width="1485" height="1092" alt="{3337D5EC-0294-4161-97E9-A48286455361}" src="https://github.com/user-attachments/assets/0a303b55-fd41-4c14-9e73-fa4c3200ba36" />
-<img width="1473" height="1078" alt="{180AC052-5456-4FF1-865B-A715DB81E057}" src="https://github.com/user-attachments/assets/bee8bffb-44f8-4e14-929c-b2761878cf73" />
-<img width="1491" height="1071" alt="{0DB15B7E-C024-4D0F-89D8-C8C84A126ADC}" src="https://github.com/user-attachments/assets/7c40268e-9ea3-4ade-a17a-7e518c118c93" />
-<img width="1482" height="1075" alt="{CB5789B7-2EBE-447F-A9A4-846679FDD32C}" src="https://github.com/user-attachments/assets/f5329997-0d45-4671-9703-649a42d8f62b" />
-<img width="1469" height="1055" alt="{04688F08-C16F-4B5C-ABA1-DA3786CE4825}" src="https://github.com/user-attachments/assets/e612c92a-4199-4ebb-8b46-eab5276264cf" />
-<img width="1458" height="1040" alt="{0B82FE7A-DF2E-43B0-9484-39608BD8DE92}" src="https://github.com/user-attachments/assets/96b5ddf5-ef9d-44f1-aab4-4f05bac932fc" />
-![Uploading {909F6FB2-49D0-44B3-868D-7935490CFF4C}.png…]()
+- загрузочный экран:
+<img width="1514" height="1055" alt="{1FF9369E-1B88-46B6-A023-03195FC656DD}" src="https://github.com/user-attachments/assets/3c8d9d21-ccf8-40c5-becb-64f25a3e4b39" />
+<img width="1512" height="1049" alt="{76618B87-00B4-4D76-B29C-8DB9E00B34A0}" src="https://github.com/user-attachments/assets/08e22baf-fbc8-4367-8c1b-da7a9aaf24b4" />
+<img width="1514" height="1054" alt="{E6465AB5-6673-4F7F-ADCE-70EE5C7158F1}" src="https://github.com/user-attachments/assets/c83d43cf-8908-46d9-b16e-befd1d6fb1dd" />
+<img width="1515" height="1048" alt="{2167E919-AEBA-4CF8-9713-5F1F018B1476}" src="https://github.com/user-attachments/assets/2a9ebac0-6a9e-4f41-bc99-432ba7798bd5" />
+<img width="1516" height="1046" alt="{375065B2-976F-4CCA-99B1-705D0AD8A0EC}" src="https://github.com/user-attachments/assets/9be2d50a-47ca-40af-aeed-f402b4d2f644" />
+
+- главная страница:
+<img width="1520" height="1111" alt="{8D936272-C309-4D2B-86E9-9FF7C390450A}" src="https://github.com/user-attachments/assets/9b9044c0-ccf3-4ebf-89f7-f3b4dc793fe6" />
+<img width="1498" height="1105" alt="{3007AF18-E7FD-4599-B3F5-C67B42450279}" src="https://github.com/user-attachments/assets/87398e84-58cb-435e-a553-75f4da24ab9b" />
+
+- Сессии:
+<img width="1504" height="1106" alt="{D1FEF07D-620C-49FE-A693-A036945F8D08}" src="https://github.com/user-attachments/assets/f3bd4e9c-d85b-4ef8-80a1-c49dd57bc061" />
+
+- Группы:
+<img width="1502" height="1101" alt="{C48F95ED-B540-4339-B2A4-488F87BA6504}" src="https://github.com/user-attachments/assets/09136d5c-4105-42fa-9a90-22ec6686c398" />
+
+- Настройки:
+<img width="1509" height="1098" alt="{C5B88D37-FEB6-4F0A-A7FF-7700A5B1E80C}" src="https://github.com/user-attachments/assets/21d6fdab-ad37-4d03-b97d-a204bd14586d" />
+<img width="1503" height="1206" alt="{0515FD0E-B59F-497E-B724-466A90899855}" src="https://github.com/user-attachments/assets/79a15147-ad39-47fd-bde5-3072d9bd282f" />
+
+- О приложении:
+<img width="1502" height="1314" alt="{5F39DB52-D64B-4613-B6DE-3D9A33243E42}" src="https://github.com/user-attachments/assets/29a6ea2f-cdae-4fc2-82d3-c25b0ea36e5d" />
 
 
 
