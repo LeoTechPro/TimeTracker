@@ -47,22 +47,23 @@ function ColorPalettePicker({
 
     return (
         <div className="space-y-3">
-            <div className="flex items-center gap-3">
+            <div className="flex flex-wrap items-center gap-3">
                 <span className="text-sm font-medium">Цвет:</span>
                 <div
-                    className="w-8 h-8 rounded-md border shadow-sm"
+                    className="size-8 shrink-0 rounded-lg border border-border shadow-sm"
                     style={{ backgroundColor: HEX_RE.test(draft) ? draft : value }}
                 />
                 <Input
                     value={draft}
                     onChange={(e) => handleText(e.target.value)}
-                    className="w-28 h-8 font-mono text-sm uppercase"
+                    className="h-9 w-28 font-mono text-sm uppercase"
+                    aria-label="Цвет группы в формате HEX"
                     maxLength={7}
                     spellCheck={false}
                 />
             </div>
 
-            <div className="grid grid-cols-8 gap-2 p-3 rounded-lg border bg-muted/40 w-fit">
+            <div className="grid w-fit max-w-full grid-cols-8 gap-1.5 rounded-xl border border-border bg-muted/40 p-2 sm:gap-2 sm:p-3">
                 {COLOR_PALETTE.map((color) => {
                     const selected = value.toLowerCase() === color.toLowerCase();
                     return (
@@ -70,9 +71,11 @@ function ColorPalettePicker({
                             key={color}
                             type="button"
                             title={color}
+                            aria-label={`Выбрать цвет ${color}`}
+                            aria-pressed={selected}
                             onClick={() => onChange(color)}
-                            className={`w-7 h-7 rounded-full border-2 transition-transform hover:scale-110 ${selected
-                                ? "border-foreground scale-110 shadow-md"
+                            className={`size-6 rounded-full border-2 transition-transform hover:scale-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:size-7 ${selected
+                                ? "scale-110 border-foreground shadow-md"
                                 : "border-transparent"
                                 }`}
                             style={{ backgroundColor: color }}
@@ -250,51 +253,58 @@ export function GroupsPage({ applicationsRevision }: { applicationsRevision: num
     );
 
     if (loading) {
-        return <div className="p-8 text-muted-foreground">Загрузка...</div>;
+        return <div className="mx-auto max-w-6xl px-4 py-6 text-sm text-muted-foreground sm:px-6 sm:py-8">Загрузка...</div>;
     }
 
     return (
-        <div className="p-8 max-w-6xl mx-auto space-y-6">
-            <div className="flex items-center justify-between">
-                <h1 className="text-2xl font-semibold">Группы и задачи</h1>
-                <div className="flex gap-2">
+        <div className="mx-auto max-w-6xl space-y-6 px-4 py-6 sm:px-6 sm:py-8">
+            <header className="flex flex-wrap items-end justify-between gap-5">
+                <div className="min-w-0 space-y-2">
+                    <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">Организация активности</p>
+                    <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">Группы и задачи</h1>
+                    <p className="text-sm text-muted-foreground">Объединяйте приложения и сайты в группы.</p>
+                </div>
+                <div className="flex flex-wrap gap-2">
                     <Button
                         variant="outline"
                         size="sm"
+                        className="h-9 rounded-lg px-3"
                         onClick={() => load(true)}
                         disabled={refreshing}
                     >
-                        <RefreshCw className={`h-4 w-4 mr-2 ${refreshing ? "animate-spin" : ""}`} />
+                        <RefreshCw className={`size-4 ${refreshing ? "animate-spin" : ""}`} />
                         {refreshing ? "Обновление..." : "Обновить"}
                     </Button>
-                    <Button size="sm" onClick={() => setCreating((v) => !v)}>
-                        <Plus className="h-4 w-4 mr-2" />
+                    <Button size="sm" className="h-9 rounded-lg px-3" onClick={() => setCreating((v) => !v)}>
+                        <Plus className="size-4" />
                         Новая группа
                     </Button>
                 </div>
-            </div>
+            </header>
 
             {error && (
-                <div className="p-3 rounded-md bg-destructive/10 text-destructive text-sm">
+                <div className="rounded-xl border border-destructive/20 bg-destructive/10 p-4 text-sm text-destructive" role="alert">
                     {error}
                 </div>
             )}
 
             {creating && (
-                <Card>
+                <Card className="border-border bg-card">
                     <CardHeader>
-                        <CardTitle className="text-base">Новая группа</CardTitle>
+                        <CardTitle className="text-lg">Новая группа</CardTitle>
                     </CardHeader>
                     <CardContent className="space-y-4">
                         <Input
                             placeholder="Название группы"
+                            aria-label="Название новой группы"
                             value={newName}
                             onChange={(e) => setNewName(e.target.value)}
                             onKeyDown={(e) => e.key === "Enter" && handleCreate()}
+                            className="h-10 max-w-md"
                             autoFocus
                         />
                         <ColorPalettePicker value={newColor} onChange={setNewColor} />
-                        <div className="flex gap-2 pt-2">
+                        <div className="flex flex-wrap gap-2 pt-2">
                             <Button size="sm" onClick={handleCreate} disabled={!newName.trim()}>
                                 Создать
                             </Button>
@@ -313,98 +323,106 @@ export function GroupsPage({ applicationsRevision }: { applicationsRevision: num
                 </Card>
             )}
 
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-wrap items-start gap-2">
                 {groups.map((g) => (
-                    <div key={g.id} className={editingId === g.id ? "w-full" : ""}>
+                    <div key={g.id} className={editingId === g.id ? "w-full min-w-0" : "max-w-full min-w-0"}>
                         {editingId === g.id ? (
-                            <div className="w-full flex flex-col gap-3 p-3 border rounded-md bg-card text-card-foreground shadow-sm">
-                                <div className="flex items-center gap-2">
+                            <div className="flex w-full flex-col gap-4 rounded-2xl border border-border bg-card p-4 text-card-foreground">
+                                <div className="flex min-w-0 items-center gap-2">
                                     <Input
                                         value={editName}
                                         onChange={(e) => setEditName(e.target.value)}
                                         onKeyDown={(e) => e.key === "Enter" && saveEdit(g)}
-                                        className="h-8 w-60"
+                                        className="h-9 min-w-0 max-w-60"
+                                        aria-label="Название группы"
                                         autoFocus
                                     />
-                                    <Button size="icon" variant="ghost" onClick={() => saveEdit(g)}>
-                                        <Check className="h-4 w-4 text-emerald-600" />
+                                    <Button size="icon" variant="ghost" onClick={() => saveEdit(g)} aria-label="Сохранить изменения группы">
+                                        <Check className="size-4 text-primary" />
                                     </Button>
-                                    <Button size="icon" variant="ghost" onClick={() => setEditingId(null)}>
-                                        <X className="h-4 w-4" />
+                                    <Button size="icon" variant="ghost" onClick={() => setEditingId(null)} aria-label="Отменить редактирование группы">
+                                        <X className="size-4" />
                                     </Button>
                                 </div>
                                 <ColorPalettePicker value={editColor} onChange={setEditColor} />
                             </div>
                         ) : (
-                            <div className="flex items-center gap-1">
+                            <div className={`flex max-w-full items-center gap-1 rounded-xl border p-1 ${selectedGroup?.id === g.id ? "border-primary/40 bg-primary/10" : "border-border bg-card"}`}>
                                 <Button
-                                    variant={selectedGroup?.id === g.id ? "default" : "outline"}
+                                    variant="ghost"
+                                    className="h-9 min-w-0 shrink justify-start px-2 hover:bg-muted"
+                                    aria-pressed={selectedGroup?.id === g.id}
+                                    title={g.name}
                                     onClick={() => setSelectedGroupId(g.id)}
                                 >
                                     <span
-                                        className="w-2.5 h-2.5 rounded-full mr-2 shadow-sm"
+                                        className="size-2.5 shrink-0 rounded-full shadow-sm"
                                         style={{ backgroundColor: g.color }}
                                     />
-                                    {g.name}
+                                    <span className="truncate">{g.name}</span>
                                 </Button>
-                                <Button size="icon" variant="ghost" onClick={() => startEdit(g)} title="Редактировать">
-                                    <Pencil className="h-3.5 w-3.5" />
+                                <Button size="icon" variant="ghost" className="text-muted-foreground" onClick={() => startEdit(g)} title="Редактировать" aria-label={`Редактировать группу ${g.name}`}>
+                                    <Pencil className="size-4" />
                                 </Button>
-                                <Button size="icon" variant="ghost" onClick={() => handleDelete(g)} title="Удалить">
-                                    <Trash2 className="h-3.5 w-3.5 text-red-500" />
+                                <Button size="icon" variant="ghost" className="text-muted-foreground hover:text-destructive" onClick={() => handleDelete(g)} title="Удалить" aria-label={`Удалить группу ${g.name}`}>
+                                    <Trash2 className="size-4" />
                                 </Button>
                             </div>
                         )}
                     </div>
                 ))}
                 {groups.length === 0 && !creating && (
-                    <p className="text-sm text-muted-foreground">
+                    <p className="w-full rounded-2xl border border-dashed border-border bg-card p-5 text-sm text-muted-foreground">
                         Групп пока нет. Нажми «Новая группа».
                     </p>
                 )}
             </div>
 
             {selectedGroup && (
-                <div className="grid md:grid-cols-2 gap-6">
-                    <Card>
+                <div className="grid min-w-0 gap-6 md:grid-cols-2">
+                    <Card className="min-w-0 border-border bg-card">
                         <CardHeader>
-                            <CardTitle className="text-base">Запущенные процессы</CardTitle>
+                            <CardTitle className="text-lg">Запущенные процессы</CardTitle>
+                            <p className="text-sm text-muted-foreground">Добавьте процесс в выбранную группу.</p>
                         </CardHeader>
-                        <CardContent className="space-y-1 max-h-96 overflow-y-auto">
+                        <CardContent className="max-h-96 space-y-1 overflow-y-auto">
                             {available.map((p) => (
                                 <div
                                     key={p.processName}
-                                    className="flex items-center justify-between px-2 py-1.5 rounded hover:bg-accent"
+                                    className="flex min-w-0 items-center justify-between gap-3 rounded-xl px-3 py-1.5 transition-colors hover:bg-muted/60"
                                 >
-                                    <span className="text-sm truncate" title={p.displayName}>
+                                    <span className="min-w-0 truncate text-sm" title={p.displayName}>
                                         {p.displayName}
                                     </span>
                                     <Button
                                         size="icon"
                                         variant="ghost"
+                                        className="text-muted-foreground hover:text-foreground"
+                                        aria-label={`Добавить ${p.displayName} в группу`}
                                         onClick={() => handleAdd(p.processName, p.displayName)}
                                     >
-                                        <Plus className="h-4 w-4" />
+                                        <Plus className="size-4" />
                                     </Button>
                                 </div>
                             ))}
                             {available.length === 0 && (
-                                <p className="text-sm text-muted-foreground py-2">
+                                <p className="rounded-xl bg-muted/40 px-3 py-4 text-sm text-muted-foreground">
                                     Нет процессов, которые ещё можно добавить.
                                 </p>
                             )}
                         </CardContent>
                     </Card>
 
-                    <Card>
+                    <Card className="min-w-0 border-border bg-card">
                         <CardHeader>
-                            <CardTitle className="text-base">
+                            <CardTitle className="break-words text-lg">
                                 В группе «{selectedGroup.name}»
                             </CardTitle>
+                            <p className="text-sm text-muted-foreground">Приложения и правила сайтов этой группы.</p>
                         </CardHeader>
-                        <CardContent className="space-y-1 max-h-96 overflow-y-auto">
+                        <CardContent className="max-h-96 space-y-1 overflow-y-auto">
                             <form
-                                className="flex gap-2 pb-3"
+                                className="flex min-w-0 gap-2 pb-3"
                                 onSubmit={(event) => {
                                     event.preventDefault();
                                     void handleAddWebsite();
@@ -413,55 +431,58 @@ export function GroupsPage({ applicationsRevision }: { applicationsRevision: num
                                 <Input
                                     value={websiteDomain}
                                     onChange={(event) => setWebsiteDomain(event.target.value)}
+                                    className="min-w-0"
                                     placeholder="qwen.ai или https://qwen.ai"
                                     aria-label="Домен сайта для группы"
                                 />
-                                <Button type="submit" size="icon" disabled={!host || existing?.task.processName === `website:${host}`} title="Добавить сайт в группу">
-                                    <Plus className="h-4 w-4" />
+                                <Button type="submit" size="icon" disabled={!host || existing?.task.processName === `website:${host}`} title="Добавить сайт в группу" aria-label="Добавить сайт в группу">
+                                    <Plus className="size-4" />
                                 </Button>
                             </form>
-                            <p className="text-xs text-muted-foreground pb-2">
+                            <p className="break-words pb-3 text-xs leading-relaxed text-muted-foreground">
                                 {!input ? "Домен включает поддомены. Более точное правило важнее. Изменения пересчитают всю историю." : !host ? "Введите корректный домен" :
                                     existing?.task.processName === `website:${host}` ? `${host} уже в группе «${existing.group.name}». Перенос доступен в ней.` :
                                     `${host} и поддомены → «${selectedGroup.name}». ${existing ? `Сейчас: «${existing.group.name}».` : ""} Более точные правила сохранят приоритет. Изменится и прошлая статистика.`}
                             </p>
-                            {move && move.source === selectedGroup.id && <div className="space-y-2 py-2 text-sm">
-                                <p>{selectedGroup.tasks.find(t => t.id === move.task)?.displayName} · {move.impact}</p>
-                                <Button size="sm" onClick={async () => {
-                                    try { await api.put(`/groups/${move.source}/tasks/${move.task}/move/${move.destination}`, {}); setMove(undefined); await load(true); }
-                                    catch { setError("Не удалось перенести правило. Обновите список."); }
-                                }}>Перенести правило</Button><Button variant="ghost" size="sm" onClick={() => setMove(undefined)}>Отмена</Button>
+                            {move && move.source === selectedGroup.id && <div className="my-3 space-y-3 rounded-xl border border-border bg-muted/40 p-3 text-sm">
+                                <p className="break-words leading-relaxed">{selectedGroup.tasks.find(t => t.id === move.task)?.displayName} · {move.impact}</p>
+                                <div className="flex flex-wrap gap-2">
+                                    <Button size="sm" onClick={async () => {
+                                        try { await api.put(`/groups/${move.source}/tasks/${move.task}/move/${move.destination}`, {}); setMove(undefined); await load(true); }
+                                        catch { setError("Не удалось перенести правило. Обновите список."); }
+                                    }}>Перенести правило</Button><Button variant="ghost" size="sm" onClick={() => setMove(undefined)}>Отмена</Button>
+                                </div>
                             </div>}
                             {selectedGroup.tasks.map((t) => (
                                 <div
                                     key={t.id}
-                                    className="flex items-center justify-between px-2 py-1.5 rounded bg-accent text-accent-foreground"
+                                    className="flex min-w-0 flex-wrap items-center gap-2 rounded-xl border border-border bg-muted/40 px-3 py-2"
                                 >
                                     <span
-                                        className="font-mono text-sm truncate"
+                                        className="min-w-0 flex-1 truncate text-sm"
                                         title={t.displayName || t.processName}
                                     >
                                         {t.processName.startsWith("website:") ? (
-                                            <span className="inline-flex items-center gap-1">
-                                                <span className="text-xs text-muted-foreground">Сайт</span>
+                                            <>
+                                                <span className="mr-1.5 text-xs text-muted-foreground">Сайт</span>
                                                 {t.displayName || t.processName.slice("website:".length)}
-                                            </span>
+                                            </>
                                         ) : (
                                             t.displayName || t.processName
                                         )}
                                     </span>
-                                    {groups.length > 1 && <select className="ml-auto max-w-[42%] rounded bg-background p-1 text-xs text-foreground" aria-label={`Перенести ${t.displayName}`} value="" onChange={event => {
+                                    {groups.length > 1 && <select className="ml-auto max-w-[42%] rounded-lg border border-border bg-background px-2 py-1.5 text-xs text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring" aria-label={`Перенести ${t.displayName}`} value="" onChange={event => {
                                         const dest = groups.find(g => g.id === event.target.value);
                                         if (dest) void previewMove(selectedGroup, t.id, dest);
                                     }}><option value="">Перенести…</option>{groups.filter(g => g.id !== selectedGroup.id).map(g => <option key={g.id} value={g.id}>{g.name}</option>)}</select>}
-                                    <Button size="icon" variant="ghost" onClick={() => handleRemove(t.id)}>
-                                        <X className="h-4 w-4 text-red-500" />
+                                    <Button size="icon" variant="ghost" className="text-muted-foreground hover:text-destructive" onClick={() => handleRemove(t.id)} aria-label={`Удалить ${t.displayName || t.processName} из группы`}>
+                                        <X className="size-4" />
                                     </Button>
                                 </div>
                             ))}
                             {selectedGroup.tasks.length === 0 && (
-                                <p className="text-sm text-muted-foreground py-2">
-                                    Пока пусто. Добавь процессы слева.
+                                <p className="rounded-xl bg-muted/40 px-3 py-4 text-sm text-muted-foreground">
+                                    Пока пусто. Добавь процесс из списка или сайт.
                                 </p>
                             )}
                         </CardContent>

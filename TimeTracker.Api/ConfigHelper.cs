@@ -24,7 +24,7 @@ public static class ConfigHelper
               },
               "Application": {
                 "LaunchAtStartup": false,
-                "Theme": null,
+                "Theme": "slate",
                 "CloseBehavior": null
               }
             }
@@ -72,7 +72,7 @@ public static class ConfigHelper
         bool changed = false;
         if (!application.ContainsKey("Theme"))
         {
-            application["Theme"] = null;
+            application["Theme"] = "slate";
             changed = true;
         }
         if (!application.ContainsKey("LaunchAtStartup"))

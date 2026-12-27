@@ -49,7 +49,7 @@ fn read_config() -> Result<(PathBuf, Value), String> {
             },
             "Application": {
                 "LaunchAtStartup": false,
-                "Theme": null,
+                "Theme": "slate",
                 "CloseBehavior": null
             }
         }),
@@ -186,7 +186,7 @@ fn save_app_settings(settings: AppSettings) -> Result<AppSettings, String> {
 
     if !matches!(
         settings.theme.as_deref(),
-        Some("graphite" | "aurora" | "amethyst" | "cloud" | "sand")
+        Some("graphite" | "aurora" | "amethyst" | "classic" | "slate")
     ) {
         return Err("Выбрана неизвестная тема оформления.".to_string());
     }

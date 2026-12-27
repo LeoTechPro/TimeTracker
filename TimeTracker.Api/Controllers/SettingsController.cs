@@ -10,7 +10,7 @@ namespace TimeTracker.Api.Controllers;
 public sealed class SettingsController : ControllerBase
 {
     private static readonly HashSet<string> Themes =
-        ["graphite", "aurora", "amethyst", "cloud", "sand"];
+        ["classic", "slate", "graphite", "aurora", "amethyst"];
 
     private const string MinimizeToTray = "minimizeToTray";
     private const string Exit = "exit";

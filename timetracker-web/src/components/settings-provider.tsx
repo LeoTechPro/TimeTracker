@@ -2,8 +2,9 @@ import { useCallback, useEffect, useState } from "react";
 import { invoke, isTauri } from "@tauri-apps/api/core";
 import { settingsApi } from "@/api/endpoints";
 import type { AppSettings, AppSettingsResponse } from "@/api/types";
-import { THEMES, type ThemeName } from "@/components/themes";
+import { cacheStartupTheme, THEMES, type ThemeName } from "@/components/themes";
 import { SettingsContext } from "@/components/settings-context";
+
 function isThemeName(value: string | null): value is ThemeName {
     return THEMES.some((theme) => theme.id === value);
 }
@@ -34,7 +35,7 @@ export function SettingsProvider({ children }: { children: React.ReactNode }) {
                 const response = await settingsApi.get();
                 const theme = isThemeName(response.theme)
                     ? response.theme
-                    : getLegacyTheme() ?? "graphite";
+                    : getLegacyTheme() ?? "slate";
                 let launchAtStartup = response.launchAtStartup;
                 if (isTauri()) {
                     try {
@@ -97,6 +98,7 @@ export function SettingsProvider({ children }: { children: React.ReactNode }) {
     useEffect(() => {
         if (theme) {
             document.documentElement.setAttribute("data-theme", theme);
+            cacheStartupTheme(theme);
         }
     }, [theme]);
 

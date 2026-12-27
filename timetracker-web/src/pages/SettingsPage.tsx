@@ -61,7 +61,12 @@ export function SettingsPage() {
             setDraft(null);
             setSaved(true);
         } catch (saveError) {
-            setSaveError(saveError instanceof Error ? saveError.message : "Не удалось сохранить настройки.");
+            const message = saveError instanceof Error
+                ? saveError.message
+                : typeof saveError === "string"
+                    ? saveError
+                    : "Не удалось сохранить настройки.";
+            setSaveError(message);
         } finally {
             setSaving(false);
         }
@@ -89,19 +94,31 @@ export function SettingsPage() {
                         <CardDescription>Тема применяется сразу после сохранения.</CardDescription>
                     </CardHeader>
                     <CardContent>
-                        <label className="block space-y-2 text-sm font-medium" htmlFor="theme">
-                            Тема приложения
-                            <select
-                                id="theme"
-                                value={values.theme}
-                                onChange={(event) => updateDraft({ theme: event.target.value as AppSettings["theme"] })}
-                                className="theme-select h-10 w-full cursor-pointer rounded-lg px-3 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                            >
+                        <fieldset className="theme-options">
+                            <legend className="mb-3 text-sm font-medium">Тема приложения</legend>
+                            <div className="theme-options-grid">
                                 {THEMES.map((theme) => (
-                                    <option key={theme.id} value={theme.id}>{theme.label}</option>
+                                    <label key={theme.id} className="theme-option" data-theme={theme.id}>
+                                        <input
+                                            type="radio"
+                                            name="theme"
+                                            aria-label={theme.label}
+                                            value={theme.id}
+                                            checked={values.theme === theme.id}
+                                            onChange={() => updateDraft({ theme: theme.id })}
+                                        />
+                                        <span className="theme-preview">
+                                            <span className="theme-preview-art" aria-hidden="true">
+                                                <span className="theme-preview-sidebar" />
+                                                <span className="theme-preview-lines"><span /><span /></span>
+                                                <span className="theme-preview-accent" />
+                                            </span>
+                                            <span className="theme-preview-name">{theme.label}</span>
+                                        </span>
+                                    </label>
                                 ))}
-                            </select>
-                        </label>
+                            </div>
+                        </fieldset>
                     </CardContent>
                 </Card>
 

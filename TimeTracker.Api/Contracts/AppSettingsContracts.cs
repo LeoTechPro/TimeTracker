@@ -8,7 +8,8 @@ public sealed record AppSettingsResponse(
     int MinActiveSessionDurationSeconds,
     bool LaunchAtStartup,
     string? Theme,
-    string? CloseBehavior, bool BrowserFallback);
+    string? CloseBehavior,
+    bool BrowserFallback);
 
 public sealed class UpdateAppSettingsRequest
 {

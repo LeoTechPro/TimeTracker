@@ -4,6 +4,7 @@ import { groupsApi, sessionsApi } from "@/api/endpoints";
 import type { Group, Session } from "@/api/types";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { CalendarDays, Clock3, History, RefreshCw, Trash2 } from "lucide-react";
 
 function formatDateTime(iso: string): string {
     const utcString = iso.endsWith("Z") || iso.includes("+") ? iso : iso + "Z";
@@ -86,75 +87,105 @@ export function SessionsPage({ selection, applicationsRevision }: { selection?: 
     }
 
     if (loading) {
-        return <div className="p-8 text-muted-foreground">Загрузка...</div>;
+        return <div className="mx-auto max-w-6xl px-4 py-6 text-sm text-muted-foreground sm:px-6 sm:py-8">Загрузка...</div>;
     }
 
     return (
-        <div className="p-8 max-w-6xl mx-auto space-y-6">
-            <div className="flex items-center justify-between">
-                <h1 className="text-2xl font-semibold">Сессии · {selection ? selection.day : "30 дней"}</h1>
-                <Button variant="outline" size="sm" onClick={load}>
+        <div className="mx-auto max-w-6xl space-y-6 px-4 py-6 sm:px-6 sm:py-8">
+            <header className="flex flex-wrap items-end justify-between gap-5">
+                <div className="min-w-0 space-y-2">
+                    <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">
+                        <History className="size-4" aria-hidden="true" />
+                        История активности
+                    </div>
+                    <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">Сессии</h1>
+                    <p className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
+                        <CalendarDays className="size-4 shrink-0" aria-hidden="true" />
+                        <span>Период: {selection ? selection.day : "30 дней"}</span>
+                    </p>
+                </div>
+                <Button variant="outline" size="sm" className="h-9 gap-2 rounded-lg px-3" onClick={load}>
+                    <RefreshCw className="size-4" aria-hidden="true" />
                     Обновить
                 </Button>
-            </div>
+            </header>
 
             {error && (
-                <div className="p-3 rounded-md bg-red-50 text-red-700 text-sm">{error}</div>
+                <div role="alert" className="rounded-xl border border-destructive/30 bg-destructive/10 px-4 py-3 text-sm text-destructive">{error}</div>
             )}
 
-            <Card>
-                <CardHeader>
-                    <CardTitle className="text-base">
+            <Card className="gap-0 rounded-2xl border border-border py-0 ring-0">
+                <CardHeader className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-4 py-4 sm:px-6 sm:py-5">
+                    <div className="space-y-1">
+                        <CardTitle className="text-base font-semibold">История сессий</CardTitle>
+                        <p className="text-sm text-muted-foreground">Приложения и сайты за выбранный период</p>
+                    </div>
+                    <span className="rounded-full border border-border bg-muted/60 px-3 py-1 text-xs font-medium text-muted-foreground">
                         Всего: {sessions.length} сессий
-                    </CardTitle>
+                    </span>
                 </CardHeader>
-                <CardContent>
+                <CardContent className="px-4 py-4 sm:px-6 sm:py-5">
                     {sessions.length === 0 ? (
-                        <p className="text-sm text-muted-foreground">Сессий за период нет</p>
+                        <div className="flex flex-col items-center gap-3 rounded-xl border border-dashed border-border bg-muted/30 px-4 py-12 text-center">
+                            <span className="flex size-11 items-center justify-center rounded-xl bg-muted text-muted-foreground">
+                                <History className="size-5" aria-hidden="true" />
+                            </span>
+                            <p className="text-sm text-muted-foreground">Сессий за период нет</p>
+                        </div>
                     ) : (
-                        <div className="space-y-1">
+                        <div className="space-y-2">
                             {sessions.map((s) => {
                                 const rule = findGroupForResource(s.processName, groups);
                                 const group = rule?.group;
                                 return (
                                     <div
                                         key={s.id}
-                                        className={`flex items-center gap-4 px-3 py-2 rounded ${s.isActive ? "bg-accent text-accent-foreground" : "hover:bg-muted"
-                                            }`}
+                                        className={`flex min-w-0 flex-col gap-4 rounded-xl border px-4 py-4 transition-colors sm:flex-row sm:items-center sm:justify-between ${s.isActive ? "border-primary/30 bg-accent/40" : "border-border bg-background/40 hover:bg-muted/50"}`}
                                     >
-                                        <span
-                                            className="w-3 h-3 rounded-full shrink-0"
-                                            style={{ backgroundColor: group?.color ?? "#888" }}
-                                        />
-                                        <div className="flex-1 min-w-0">
-                                            <div className="text-sm font-medium truncate">
-                                                {group?.name ?? "Без группы"}
-                                            </div>
-                                            <div className="text-xs text-muted-foreground">
-                                                {s.processName.replace(/^website:/, "")} {rule && `· правило: ${rule.task.processName.replace(/^website:/, "")}`}
-                                            </div>
-                                            <div className="text-xs text-muted-foreground">
-                                                {formatDateTime(s.startedAt)} —{" "}
-                                                {s.endedAt ? formatDateTime(s.endedAt) : formatDateTime(s.lastHeartbeatAt)}
+                                        <div className="flex min-w-0 flex-1 items-start gap-3">
+                                            <span
+                                                className="mt-1.5 size-2.5 shrink-0 rounded-full bg-muted-foreground"
+                                                style={{ backgroundColor: group?.color }}
+                                                aria-hidden="true"
+                                            />
+                                            <div className="min-w-0 space-y-1">
+                                                <div className="break-words text-sm font-semibold">
+                                                    {group?.name ?? "Без группы"}
+                                                </div>
+                                                <div className="break-words text-xs leading-relaxed text-muted-foreground [overflow-wrap:anywhere]">
+                                                    {s.processName.replace(/^website:/, "")} {rule && `· правило: ${rule.task.processName.replace(/^website:/, "")}`}
+                                                </div>
+                                                <div className="flex items-start gap-1.5 text-xs leading-relaxed text-muted-foreground">
+                                                    <CalendarDays className="mt-0.5 size-3.5 shrink-0" aria-hidden="true" />
+                                                    <span>
+                                                        {formatDateTime(s.startedAt)} —{" "}
+                                                        {s.endedAt ? formatDateTime(s.endedAt) : formatDateTime(s.lastHeartbeatAt)}
+                                                    </span>
+                                                </div>
                                             </div>
                                         </div>
-                                        <span className="text-sm font-medium tabular-nums">
-                                            {formatDuration(s.accumulatedSeconds)}
-                                        </span>
-                                        {s.isActive && (
-                                            <span className="text-xs bg-primary text-primary-foreground px-2 py-0.5 rounded-full">
-                                                открыта
+                                        <div className="flex flex-wrap items-center gap-3 pl-[22px] sm:justify-end sm:pl-0">
+                                            <span className="inline-flex items-center gap-1.5 text-sm font-semibold tabular-nums">
+                                                <Clock3 className="size-4 text-muted-foreground" aria-hidden="true" />
+                                                {formatDuration(s.accumulatedSeconds)}
                                             </span>
-                                        )}
-                                        <Button
-                                            size="icon"
-                                            variant="ghost"
-                                            onClick={() => handleDelete(s.id)}
-                                            disabled={s.isActive}
-                                            title={s.isActive ? "Нельзя удалить активную" : "Удалить"}
-                                        >
-                                            <span className="text-red-500 text-lg leading-none">×</span>
-                                        </Button>
+                                            {s.isActive && (
+                                                <span className="rounded-full bg-primary px-2.5 py-1 text-xs font-medium text-primary-foreground">
+                                                    открыта
+                                                </span>
+                                            )}
+                                            <Button
+                                                size="icon"
+                                                variant="ghost"
+                                                className="ml-auto size-9 text-muted-foreground hover:bg-destructive/10 hover:text-destructive sm:ml-0"
+                                                onClick={() => handleDelete(s.id)}
+                                                disabled={s.isActive}
+                                                title={s.isActive ? "Нельзя удалить активную" : "Удалить"}
+                                                aria-label={s.isActive ? "Нельзя удалить активную сессию" : "Удалить сессию"}
+                                            >
+                                                <Trash2 className="size-4" aria-hidden="true" />
+                                            </Button>
+                                        </div>
                                     </div>
                                 );
                             })}

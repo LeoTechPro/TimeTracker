@@ -105,56 +105,56 @@ function AppShell() {
   return (
     <>
       <div className="app-shell flex bg-background text-foreground">
-        <aside className="app-sidebar flex w-64 shrink-0 flex-col border-r px-4 py-6">
+        <aside className="app-sidebar flex w-64 shrink-0 flex-col border-r px-4 py-6 text-sidebar-foreground">
           <div className="app-sidebar-main">
-            <div className="mb-9 flex items-center gap-3 px-2">
-              <div className="app-brand-mark flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl text-primary-foreground">
-                <Timer className="h-5 w-5" />
+            <div className="app-brand mb-10 flex items-center gap-3 px-2">
+              <div className="app-brand-mark flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-primary-foreground">
+                <Timer aria-hidden="true" className="h-5 w-5" />
               </div>
               <div className="app-brand-copy min-w-0">
                 <p className="truncate text-base font-semibold tracking-tight">TimeTracker</p>
-                <p className="mt-0.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
-                  Личное время
-                </p>
+                <p className="mt-0.5 text-xs text-muted-foreground">Личное время</p>
               </div>
             </div>
 
-            <nav className="app-nav flex flex-1 flex-col gap-1" aria-label="Основная навигация">
-              <p className="app-sidebar-caption mb-2 px-3 text-[10px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+            <nav className="app-nav flex min-w-0 flex-1 flex-col gap-1.5" aria-label="Основная навигация">
+              <p className="app-sidebar-caption mb-2 px-3 text-xs font-medium text-muted-foreground">
                 Рабочее пространство
               </p>
               {tabs.map((item) => (
                 <button
                   key={item.id}
+                  type="button"
                   onClick={() => { select(undefined); setTab(item.id); }}
                   aria-current={tab === item.id ? "page" : undefined}
                   aria-label={item.label}
                   title={item.label}
-                  className="app-nav-item flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm font-medium"
+                  className="app-nav-item group flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm font-medium outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-sidebar"
                 >
-                  <item.icon className="h-[18px] w-[18px] shrink-0" />
-                  <span className="app-nav-label">{item.label}</span>
+                  <item.icon aria-hidden="true" className="h-[18px] w-[18px] shrink-0" />
+                  <span className="app-nav-label min-w-0 flex-1 truncate">{item.label}</span>
+                  <span aria-hidden="true" className="app-nav-indicator hidden size-1.5 shrink-0 rounded-full bg-primary group-aria-[current=page]:block max-[760px]:hidden" />
                 </button>
               ))}
             </nav>
           </div>
 
           <div className="app-sidebar-bottom mt-auto border-t border-border/70 pt-5">
-            <p className="app-sidebar-caption mt-5 px-1 text-[11px] leading-relaxed text-muted-foreground">
+            <p className="app-sidebar-caption px-2 text-xs leading-relaxed text-muted-foreground">
               Все данные остаются на этом устройстве
             </p>
           </div>
         </aside>
 
-        <main className="min-w-0 flex-1">
-          <header className="app-topbar sticky top-0 z-10 flex min-h-16 items-center justify-between border-b px-8">
-            <div>
-              <p className="text-xs font-medium uppercase tracking-[0.16em] text-muted-foreground">
+        <main className="app-main min-w-0 flex-1">
+          <header className="app-topbar flex min-h-16 items-center justify-between gap-4 border-b px-8">
+            <div className="app-topbar-heading min-w-0">
+              <p className="app-topbar-caption truncate text-xs font-medium text-muted-foreground">
                 TimeTracker
               </p>
-              <p className="mt-0.5 text-sm font-medium">
+              <h1 className="app-topbar-title truncate text-base font-semibold tracking-tight">
                 {tabs.find((item) => item.id === tab)?.label}
-              </p>
+              </h1>
             </div>
             <Focus open={open} />
           </header>
