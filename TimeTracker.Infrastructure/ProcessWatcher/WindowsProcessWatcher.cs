@@ -11,32 +11,47 @@ public class WindowsProcessWatcher : IProcessWatcher
 {
     private readonly BrowserWebsiteCache _websiteCache = new();
 
-    // --- P/Invoke для работы с окнами Windows ---
     [DllImport("user32.dll")]
     private static extern IntPtr GetForegroundWindow();
+
+    [DllImport("user32.dll")]
+    private static extern bool IsWindowVisible(IntPtr hWnd);
+
+    [DllImport("user32.dll")]
+    private static extern bool IsIconic(IntPtr hWnd);
 
     [DllImport("user32.dll", SetLastError = true)]
     private static extern uint GetWindowThreadProcessId(IntPtr hWnd, out uint lpdwProcessId);
 
-    public IReadOnlyCollection<RunningProcess> GetRunningProcesses()
+    private static IntPtr GetVisibleForegroundWindow()
     {
         var window = GetForegroundWindow();
-        if (window == IntPtr.Zero) return [];
-        GetWindowThreadProcessId(window, out uint pid);
+        return window != IntPtr.Zero && IsWindowVisible(window) && !IsIconic(window) ? window : IntPtr.Zero;
+    }
+
+    public IReadOnlyCollection<RunningProcess> GetRunningProcesses()
+    {
+        var window = GetVisibleForegroundWindow();
+        if (window == IntPtr.Zero || GetWindowThreadProcessId(window, out uint pid) == 0) return [];
         try
         {
             using var process = Process.GetProcessById((int)pid);
             string name = process.ProcessName.ToLowerInvariant();
+            if (name == "explorer") return [];
+
             var start = process.StartTime.ToUniversalTime();
-            if (!IsKnownBrowser(name)) return [new(name, name, start)];
-            var host = _websiteCache.GetOrRemember((int)pid, start, TryGetWebsiteHost(window));
-            if (GetForegroundWindow() != window) return [];
+            var isBrowser = IsKnownBrowser(name);
+            var observedHost = isBrowser ? TryGetWebsiteHost(window) : null;
+            if (GetVisibleForegroundWindow() != window) return [];
+            if (!isBrowser) return [new(name, name, start)];
+
+            var host = _websiteCache.GetOrRemember((int)pid, start, observedHost);
             return host is null ? [new(name, name, start, name)]
                 : [new(TrackedResource.WebsitePrefix + host, host, start, name)];
         }
         catch (Exception ex) when (ex is ArgumentException or InvalidOperationException or System.ComponentModel.Win32Exception)
         {
-            return []; // window closed or inaccessible
+            return [];
         }
     }
 
@@ -84,24 +99,11 @@ public class WindowsProcessWatcher : IProcessWatcher
             }
             return null;
         }
-        catch (COMException)
+        catch (Exception ex) when (ex is COMException or ElementNotAvailableException or
+            InvalidOperationException or TimeoutException or NotImplementedException)
         {
-            // UI Automation can fail while a browser window or its controls are changing.
+            return null;
         }
-        catch (ElementNotAvailableException)
-        {
-            // The accessibility element may disappear during navigation.
-        }
-        catch (InvalidOperationException)
-        {
-            // Some browser accessibility providers invalidate elements during navigation.
-        }
-        catch (TimeoutException)
-        {
-            // A delayed accessibility provider must not block the monitoring loop.
-        }
-
-        return null;
     }
 
     private static bool IsKnownBrowser(string processName) =>
